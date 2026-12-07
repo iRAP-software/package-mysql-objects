@@ -643,7 +643,9 @@ abstract class AbstractTable implements TableInterface
      */
     protected function updateCache(AbstractTableRowObject $object)
     {
-        $this->m_objectCache[$object->get_id()] = $object;
+        $id = $object->get_id();
+        if ($id === null) { return; } // not cacheable without an id
+        $this->m_objectCache[$id] = $object;
     }
 
     /**
